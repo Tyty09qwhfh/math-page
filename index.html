@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prof MARWAN ALSAYAED - Math Teacher</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #0f0f0f;
+            font-family: 'Courier New', Courier, monospace;
+            color: white;
+        }
+        
+        .title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-size: 2.8em;
+            color: #00ffcc;
+            text-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc;
+            z-index: 10;
+        }
+        
+        .math-symbol {
+            position: absolute;
+            font-size: 1.2em;
+            user-select: none;
+            white-space: nowrap;
+            pointer-events: none;
+            animation: floatDown 10s linear infinite;
+            opacity: 0.8;
+            text-shadow: 0 0 5px white;
+        }
+        
+        @keyframes floatDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0.8;
+            }
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title">
+        Prof MARWAN ALSAYAED<br> MATH TEACHER
+    </div>
+
+    <script>
+        const mathFunctions = [
+            "log(x)", "√x", "sin(x)", "cos(x)", "tan(x)",
+            "π", "∑", "∫", "lim→∞", "Δ", "θ", "e^x", "x²", "x³", "f(x)", "ln(x)", "∂", "∞"
+        ];
+
+        function getRandomColor() {
+            const colors = [
+                "#ff4d4d", "#4dff4d", "#4d4dff", "#ffff4d",
+                "#ff4dff", "#4dffff", "#ffa64d", "#a64dff"
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function createSymbol() {
+            const symbol = document.createElement('div');
+            symbol.className = 'math-symbol';
+            symbol.innerText = mathFunctions[Math.floor(Math.random() * mathFunctions.length)];
+
+            symbol.style.left = Math.random() * 100 + 'vw';
+            symbol.style.top = -50 + 'px';
+            symbol.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+            symbol.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            symbol.style.color = getRandomColor();
+
+            document.body.appendChild(symbol);
+
+            // Remove after animation ends
+            setTimeout(() => symbol.remove(), 12000);
+        }
+
+        // Generate math symbols every 250ms
+        setInterval(createSymbol, 250);
+    </script>
+
+</body>
+
+</html>
